@@ -18,7 +18,7 @@ const grid = document.getElementById("featuresGrid");
 for (const [img, title, desc] of FEATURES) {
   const card = document.createElement("article");
   card.className = "card";
-  card.innerHTML = `<img src="assets/menus/${img}" alt="" loading="lazy">
+  card.innerHTML = `<img src="/assets/menus/${img}" alt="" loading="lazy">
     <div class="body"><h3>${title}</h3><p>${desc}</p></div>`;
   grid.appendChild(card);
 }
