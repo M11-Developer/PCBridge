@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "pcbridge": {
+      "command": "C:\\Users\\YOUR_NAME\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "args": ["C:\\PCBridge\\mcp_server.py"],
+      "env": { "PCBRIDGE_HOME": "C:\\PCBridge" }
+    }
+  }
+}

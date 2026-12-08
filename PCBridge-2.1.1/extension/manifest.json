@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "PC Bridge for Arena",
+  "version": "2.1.1",
+  "description": "Connects Arena Agent Mode to your PC through the PC Bridge program running on this computer.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://arena.ai/*",
+    "http://127.0.0.1:8787/*",
+    "http://localhost:8787/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://arena.ai/*"
+      ],
+      "js": [
+        "selectors.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "PC Bridge — حالة الاتصال",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/*"
+      ],
+      "matches": [
+        "https://arena.ai/*"
+      ]
+    }
+  ]
+}

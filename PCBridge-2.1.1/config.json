@@ -1,0 +1,16 @@
+{
+  "port": 8787,
+  "projects_root": "~/ArenaProjects",
+  "autonomous_roots": [
+    "~"
+  ],
+  "shell_enabled": true,
+  "allow_secret_names": false,
+  "max_timeout_s": 300,
+  "session_hours": 12,
+  "max_calls": 3000,
+  "use_tunnel": true,
+  "extra_deny": [],
+  "browser_profile": "own",
+  "tls_ca_bundle": ""
+}

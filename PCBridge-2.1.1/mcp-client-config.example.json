@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "pcbridge": {
+      "command": "C:\\PCBridge\\PCBridgeWorker.exe",
+      "args": ["mcp"],
+      "env": { "PCBRIDGE_HOME": "C:\\PCBridge" }
+    }
+  }
+}

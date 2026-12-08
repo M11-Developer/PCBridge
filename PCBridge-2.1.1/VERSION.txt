@@ -1,0 +1,6 @@
+PC Bridge 2.1.1
+Release channel: stable hotfix
+Windows target: x64
+MCP protocol: 2025-03-26 (stdio)
+
+The consolidated archive preserves the original 1.1.0 project and the prior 2.1.0 Windows release for comparison, plus this complete 2.1.1 source and Windows app.

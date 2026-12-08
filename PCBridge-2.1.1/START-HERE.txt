@@ -1,0 +1,11 @@
+PC Bridge 2.1.1 — Windows x64
+
+1. Extract this complete folder to a writable path, preferably C:\PCBridge.
+2. Keep PCBridge.exe, PCBridgeWorker.exe, assets, extension, config.json and other files together.
+3. Double-click PCBridge.exe. Use Setup once, then Start for Arena.
+4. The toolbar's Feature Center contains ten illustrated feature cards.
+5. For MCP clients, run PCBridgeWorker.exe with argument mcp; see mcp-client-config.example.json and README.md.
+6. TLS downloader fix: trusts certifi and Windows root certificates, then uses verified curl.exe as fallback. TLS verification is never disabled. For managed networks, see README.md and tls_ca_bundle.
+7. If using HTTPS inspection, ask your IT administrator for the official root CA PEM. Do not use untrusted certificates or --insecure.
+
+This unsigned app may show a Windows SmartScreen warning. The Windows x64 executables were smoke-tested under Wine; verify screen/input permissions on native Windows.

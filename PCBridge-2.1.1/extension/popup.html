@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>PC Bridge</title>
+<style>
+  body { margin:0; width:300px; background:#16171b; color:#ece9e4; font:13px system-ui,Tahoma,sans-serif; }
+  header { display:flex; align-items:center; gap:10px; padding:14px; min-height:62px; background:linear-gradient(90deg,rgba(18,22,32,.96),rgba(18,22,32,.70)),url(assets/dashboard-hero.jpg) center 42%/cover; border-bottom:1px solid #343944; }
+  header img { width:34px; height:34px; border-radius:9px; }
+  header h1 { margin:0; font-size:15px; }
+  header small { color:#8a8f9a; font-size:11px; }
+  .chips { display:flex; flex-direction:column; gap:6px; padding:0 14px; }
+  .chip { display:flex; align-items:center; gap:8px; background:#1f2127; border-radius:10px; padding:8px 10px; }
+  .dot { width:9px; height:9px; border-radius:50%; background:#8a8f9a; flex:0 0 auto; }
+  .ok .dot { background:#4cd27a; } .warn .dot { background:#d9a441; } .bad .dot { background:#ff6b6b; }
+  .grid { display:grid; gap:6px; padding:12px 14px 4px; }
+  button { font:600 12.5px system-ui,Tahoma,sans-serif; border-radius:9px; padding:9px 10px; cursor:pointer; border:1px solid #3a3d48; background:#24262e; color:#ece9e4; text-align:right; }
+  button.primary { background:#d9a441; color:#15161a; border:0; }
+  button:hover { filter:brightness(1.12); }
+  .caps { margin:8px 14px 0; padding:10px; background:#1f2127; border-radius:10px; color:#c9ccd4; font-size:11.5px; line-height:1.9; }
+  .caps b { color:#d9a441; }
+  .msg { min-height:18px; padding:8px 14px 12px; font-size:12px; color:#c9ccd4; }
+</style>
+</head>
+<body>
+<header>
+  <img src="icons/icon48.png" alt="">
+  <div><h1>PC Bridge</h1><small>وصلة ذكية بين جهازك ومساعدك</small></div>
+</header>
+<div class="chips">
+  <div class="chip" id="c-bridge"><span class="dot"></span><span>البرنامج: بيتفحص…</span></div>
+  <div class="chip" id="c-ext"><span class="dot"></span><span>الإضافة: بتتفحص…</span></div>
+  <div class="chip" id="c-tunnel"><span class="dot"></span><span>الاتصال بالإنترنت: بيتفحص…</span></div>
+</div>
+<div class="grid">
+  <button class="primary" id="open">افتح Arena (شات Agent)</button>
+  <button id="send">إرسال إعداد الجهاز للشات</button>
+  <button id="copy">نسخ الإعداد</button>
+  <button id="resume">تشغيل (بعد الإيقاف)</button>
+  <button id="kill">إيقاف كل حاجة</button>
+</div>
+<div class="caps">
+  <b>التحكم الذكي:</b> Arena عبر الإضافة، وأي مساعد يدعم MCP عبر الخادم المحلي.<br><b>يقدر يعمل:</b><br>
+  ✓ يشوف الشاشة ويعمل لقطة<br>
+  ✓ يتحكم في الماوس والكيبورد<br>
+  ✓ يفتح البرامج ويقفل النوافذ<br>
+  ✓ الحافظة وقايمة العمليات<br>
+  ✓ ملفات مشاريعك في ArenaProjects<br>
+  <b>محجوب تلقائياً:</b> مديري كلمات المرور، مفاتيح SSH، ملفات ويندوز النظام.
+</div>
+<div class="msg" id="msg"></div>
+<script src="popup.js"></script>
+</body>
+</html>

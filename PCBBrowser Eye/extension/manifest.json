@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "PCBBrowser Eye",
+  "version": "2.0.0",
+  "description": "User-enabled general browser debugger with a local authenticated control service.",
+  "permissions": [
+    "tabs",
+    "debugger",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:18787/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PCBBrowser Eye"
+  },
+  "minimum_chrome_version": "118"
+}
