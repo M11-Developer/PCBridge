@@ -51,7 +51,7 @@ SYSTEM_WRITE_DENY = [
 SHELL_DENY_PATTERNS = [
     r"\bformat\s+[a-z]:", r"\bdiskpart\b", r"\bbcdedit\b", r"\bcipher\s+/w\b",
     r"\bshutdown\b", r"\bmkfs\b", r"\bdd\s+if=", r"rm\s+-rf\s+/(\s|$)",
-    r"Remove-Item.+-Recurse.+[A-Za-z]:\\\\?$", r"reg\s+delete\s+HKLM", r"Format-Volume",
+    r"\bRemove-Item\b.+-Recurse\b", r"reg\s+delete\s+HKLM", r"Format-Volume",
 ]
 
 COMMAND_ALLOWLIST = {

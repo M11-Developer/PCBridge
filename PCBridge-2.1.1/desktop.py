@@ -22,6 +22,7 @@ import os
 import re
 import shutil
 import subprocess
+import time
 from ctypes import wintypes
 from pathlib import Path
 from typing import Any
@@ -164,7 +165,7 @@ def watch_changes(wait_ms: int = 10000, interval_ms: int = 500, max_side: int = 
     """
     _guard_sensitive("مراقبة الشاشة")
     try:
-        from PIL import Image, ImageChops, ImageGrab
+        from PIL import ImageChops, ImageGrab
     except ImportError as exc:
         raise DesktopError("مراقبة الشاشة تحتاج Pillow. شغّل إعداد PC Bridge أولاً.") from exc
     wait_ms = max(500, min(int(wait_ms), 25000))

@@ -17,7 +17,6 @@ from typing import Any, get_args, get_origin, get_type_hints
 HERE = Path(os.environ.get("PCBRIDGE_HOME") or (Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent))
 sys.path.insert(0, str(HERE))
 from pcbridge import State, audit_args, load_config  # noqa: E402
-from policy import PolicyError  # noqa: E402
 from tools import TIERS, dispatch, preflight  # noqa: E402
 import desktop  # noqa: E402
 import tools as tools_module  # noqa: E402
@@ -51,6 +50,10 @@ DESCRIPTIONS = {
 
 
 def _schema_type(annotation: Any) -> dict[str, Any]:
+    if annotation is dict:
+        return {"type": "object", "additionalProperties": True}
+    if annotation is list:
+        return {"type": "array", "items": {"type": "string"}}
     origin = get_origin(annotation)
     if origin is list:
         item = get_args(annotation)[0] if get_args(annotation) else str
