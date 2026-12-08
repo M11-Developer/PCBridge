@@ -1,4 +1,4 @@
-import sys,json,urllib.request,urllib.error,base64
+import sys,json,urllib.request,urllib.error
 from pathlib import Path
 root=Path(__file__).resolve().parent
 if len(sys.argv)<2 or sys.argv[1] not in ('list','screenshot','inspect','click','details','scroll','write_code','solver','retry','scripts','evidence','evaluate','cdp','navigate','reload','create_tab','close_tab'): raise SystemExit('Usage: client.py list | screenshot TAB_ID | inspect TAB_ID')

@@ -106,7 +106,6 @@ def env_summary(extra: dict | None = None) -> dict:
         "داخل OneDrive": "نعم" if "onedrive" in str(HERE).lower() else "لا",
     }
     try:
-        from browsers import WinEnv  # noqa: F401
         import launcher
         from browsers import pick_browser
         b = pick_browser(launcher.make_env())
@@ -121,7 +120,6 @@ def env_summary(extra: dict | None = None) -> dict:
 
 def build_report(lines: list[dict], extra_env: dict | None = None) -> tuple[str, list[dict]]:
     """Returns (markdown text to copy, issues found). lines = console lines with a 'text' key."""
-    text_all = "\n".join(l["text"] for l in lines)
     recent = lines[-80:]
     issues = classify("\n".join(l["text"] for l in lines[-400:]))
     errors = [l["text"] for l in lines if l.get("level") == "error"][-15:]

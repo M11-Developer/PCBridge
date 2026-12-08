@@ -25,7 +25,7 @@ from pathlib import Path
 HERE = Path(os.environ.get("PCBRIDGE_HOME") or (Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent))
 sys.path.insert(0, str(HERE))
 
-from browsers import Browser, WinEnv, browser_by_key, make_sim_env, pick_browser  # noqa: E402
+from browsers import Browser, WinEnv, make_sim_env, pick_browser  # noqa: E402
 
 CLOUDFLARED_URL = ("https://github.com/cloudflare/cloudflared/releases/latest/download/"
                    "cloudflared-windows-amd64.exe")
@@ -357,19 +357,21 @@ def ensure_pillow() -> bool:
     if getattr(sys, "frozen", False):
         return True
     try:
-        import PIL  # noqa: F401
-        return True
-    except ImportError:
-        say("بث الشاشة يحتاج Pillow؛ بحمّله الآن...")
-        proc = subprocess.run([sys.executable, "-m", "pip", "install", "Pillow>=10"],
-                              capture_output=True, text=True, timeout=180)
-        if proc.returncode == 0:
-            say("تم تجهيز دعم لقطة الشاشة ✔")
+        import importlib.util
+        if importlib.util.find_spec("PIL") is not None:
             return True
-        say("⚠ تعذر تثبيت Pillow. ستظل أدوات الملفات تعمل، لكن لقطة الشاشة تحتاج: py -3 -m pip install Pillow")
-        if proc.stderr:
-            say(proc.stderr[-1500:])
-        return False
+    except (ImportError, ValueError):
+        pass
+    say("بث الشاشة يحتاج Pillow؛ بحمّله الآن...")
+    proc = subprocess.run([sys.executable, "-m", "pip", "install", "Pillow>=10"],
+                          capture_output=True, text=True, timeout=180)
+    if proc.returncode == 0:
+        say("تم تجهيز دعم لقطة الشاشة ✔")
+        return True
+    say("⚠ تعذر تثبيت Pillow. ستظل أدوات الملفات تعمل، لكن لقطة الشاشة تحتاج: py -3 -m pip install Pillow")
+    if proc.stderr:
+        say(proc.stderr[-1500:])
+    return False
 
 
 def cmd_setup() -> int:
